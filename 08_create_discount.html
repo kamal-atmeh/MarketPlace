@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء خصم جديد - متجري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-color: #FF6B35; --secondary-color: #004E89; --success-color: #06A77D; --danger-color: #D62828; --dark: #212529; --light: #F8F9FA; --border-color: #E9ECEF; }
+        body { font-family: 'Cairo', sans-serif; background: #F8F9FA; color: var(--dark); }
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--dark); color: white; padding: 24px 0; position: fixed; height: 100vh; overflow-y: auto; }
+        .logo { font-family: 'Tajawal', sans-serif; font-size: 28px; font-weight: 800; color: var(--primary-color); text-align: center; margin-bottom: 32px; }
+        .nav-menu { list-style: none; }
+        .nav-item { padding: 14px 24px; cursor: pointer; transition: all 0.3s; border-right: 3px solid transparent; }
+        .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); border-right-color: var(--primary-color); }
+        .main-content { margin-right: 260px; flex: 1; padding: 32px; max-width: 1200px; }
+        .top-bar { background: white; padding: 20px 32px; border-radius: 12px; margin-bottom: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .page-title { font-size: 28px; font-weight: 800; }
+        
+        .wizard-steps { display: flex; justify-content: space-between; margin-bottom: 32px; padding: 24px; background: white; border-radius: 12px; }
+        .step { flex: 1; text-align: center; position: relative; }
+        .step:not(:last-child)::after { content: ''; position: absolute; top: 20px; right: -50%; width: 100%; height: 2px; background: var(--border-color); z-index: -1; }
+        .step-number { width: 40px; height: 40px; background: var(--light); color: #666; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 8px; }
+        .step.active .step-number { background: var(--primary-color); color: white; }
+        .step.completed .step-number { background: var(--success-color); color: white; }
+        .step-label { font-size: 14px; color: #666; }
+        .step.active .step-label { color: var(--primary-color); font-weight: 700; }
+        
+        .card { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px; }
+        .section-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 8px; font-family: 'Cairo', sans-serif; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .discount-type-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .discount-type-card { padding: 20px; border: 3px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.3s; text-align: center; }
+        .discount-type-card:hover { border-color: var(--primary-color); transform: translateY(-4px); }
+        .discount-type-card.selected { border-color: var(--primary-color); background: rgba(255, 107, 53, 0.05); }
+        .discount-icon { font-size: 48px; margin-bottom: 12px; }
+        
+        .product-selector { max-height: 400px; overflow-y: auto; border: 2px solid var(--border-color); border-radius: 8px; padding: 16px; }
+        .product-item { padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; margin-bottom: 12px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 12px; }
+        .product-item:hover { border-color: var(--primary-color); }
+        .product-item.selected { border-color: var(--success-color); background: #E8F5E9; }
+        .product-checkbox { width: 20px; height: 20px; }
+        .product-thumb { width: 50px; height: 50px; background: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        
+        .preview-card { background: linear-gradient(135deg, #FF6B35 0%, #D62828 100%); color: white; padding: 32px; border-radius: 16px; position: relative; overflow: hidden; }
+        .preview-badge { position: absolute; top: 20px; left: 20px; background: white; color: var(--danger-color); padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 24px; }
+        .preview-title { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+        .preview-savings { background: rgba(255,255,255,0.2); padding: 16px; border-radius: 12px; margin-top: 16px; backdrop-filter: blur(10px); }
+        
+        .btn { padding: 14px 32px; border: none; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; transition: all 0.3s; font-size: 16px; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #E55A2A; }
+        .btn-secondary { background: white; color: var(--dark); border: 2px solid var(--border-color); }
+        .bottom-actions { display: flex; gap: 16px; justify-content: space-between; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">السوق</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="location.href='05_dashboard_home.html'"><span>📊</span> <span class="nav-text">لوحة التحكم</span></li>
+                <li class="nav-item" onclick="location.href='06_products_management.html'"><span>📦</span> <span class="nav-text">المنتجات</span></li>
+                <li class="nav-item active"><span>🏷️</span> <span class="nav-text">الخصومات</span></li>
+                <li class="nav-item"><span>📈</span> <span class="nav-text">التقارير</span></li>
+                <li class="nav-item"><span>⚙️</span> <span class="nav-text">الإعدادات</span></li>
+                <li class="nav-item"><span>💳</span> <span class="nav-text">الاشتراك</span></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">🏷️ إنشاء خصم جديد</h1>
+                <p style="color: #666; margin-top: 4px;">اتبع الخطوات لإنشاء خصم جذاب لمنتجاتك</p>
+            </div>
+
+            <div class="wizard-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">نوع الخصم</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">التفاصيل</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">المنتجات</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">المعاينة</div>
+                </div>
+            </div>
+
+            <form id="discountForm">
+                <!-- Step 1: Discount Type -->
+                <div class="card step-content" id="step1">
+                    <h3 class="section-title">اختر نوع الخصم</h3>
+                    <div class="discount-type-grid">
+                        <div class="discount-type-card selected" onclick="selectDiscountType(this, 'percentage')">
+                            <div class="discount-icon">📊</div>
+                            <h4 style="margin-bottom: 8px;">خصم بالنسبة المئوية</h4>
+                            <p style="color: #666; font-size: 14px;">مثال: 50% خصم</p>
+                        </div>
+                        <div class="discount-type-card" onclick="selectDiscountType(this, 'fixed')">
+                            <div class="discount-icon">💰</div>
+                            <h4 style="margin-bottom: 8px;">خصم بمبلغ ثابت</h4>
+                            <p style="color: #666; font-size: 14px;">مثال: خصم 25 د.أ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details -->
+                <div class="card step-content" id="step2" style="display: none;">
+                    <h3 class="section-title">تفاصيل الخصم</h3>
+                    <div class="form-group">
+                        <label class="form-label">عنوان الخصم *</label>
+                        <input type="text" class="form-input" placeholder="مثال: عرض نهاية الأسبوع الخاص" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف الخصم</label>
+                        <textarea class="form-textarea" placeholder="اكتب وصفاً مختصراً للعرض..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">قيمة الخصم *</label>
+                            <input type="number" class="form-input" placeholder="0" min="0" id="discountValue" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">نوع القيمة</label>
+                            <select class="form-select" id="discountValueType">
+                                <option value="percentage">نسبة مئوية (%)</option>
+                                <option value="fixed">مبلغ ثابت (د.أ)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">تاريخ البداية</label>
+                            <input type="datetime-local" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تاريخ النهاية</label>
+                            <input type="datetime-local" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Product Selection -->
+                <div class="card step-content" id="step3" style="display: none;">
+                    <h3 class="section-title">اختر المنتجات المشمولة بالخصم</h3>
+                    <div class="product-selector" id="productSelector">
+                        <!-- Products will be rendered here -->
+                    </div>
+                    <p style="color: #666; margin-top: 12px; font-size: 14px;">✓ تم اختيار <span id="selectedCount">0</span> منتج</p>
+                </div>
+
+                <!-- Step 4: Preview -->
+                <div class="card step-content" id="step4" style="display: none;">
+                    <h3 class="section-title">معاينة الخصم</h3>
+                    <div class="preview-card">
+                        <div class="preview-badge">🔥 75%</div>
+                        <div class="preview-title">عرض نهاية الأسبوع الخاص</div>
+                        <p style="opacity: 0.95;">خصم هائل على منتجات مختارة لفترة محدودة!</p>
+                        <div class="preview-savings">
+                            <div style="font-size: 18px; font-weight: 700;">التوفير المتوقع للعملاء:</div>
+                            <div style="font-size: 32px; font-weight: 800; margin-top: 8px;">حتى 150 د.أ</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 24px; padding: 20px; background: #E8F5E9; border-radius: 12px;">
+                        <h4 style="color: var(--success-color); margin-bottom: 12px;">✓ جاهز للنشر!</h4>
+                        <ul style="color: #666; line-height: 2;">
+                            <li>سيتم تطبيق الخصم على <strong>3 منتجات</strong></li>
+                            <li>العرض يبدأ فوراً</li>
+                            <li>سيظهر في قسم "العروض الساخنة"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bottom-actions">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" style="display: none;">السابق</button>
+                    <div style="flex: 1;"></div>
+                    <button type="button" class="btn btn-secondary" onclick="location.href='05_dashboard_home.html'">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">التالي</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">نشر الخصم</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        const selectedProducts = new Set();
+
+        const products = [
+            { id: 1, name: 'وجبة عشاء فاخرة لشخصين', price: 200, emoji: '🍛' },
+            { id: 2, name: 'بيتزا مارغريتا كبيرة', price: 30, emoji: '🍕' },
+            { id: 3, name: 'سلطة سيزر بالدجاج', price: 12, emoji: '🥗' },
+            { id: 4, name: 'تيراميسو إيطالي أصلي', price: 10, emoji: '🍰' },
+            { id: 5, name: 'باستا كاربونارا', price: 18, emoji: '🍝' },
+        ];
+
+        function renderProducts() {
+            const container = document.getElementById('productSelector');
+            container.innerHTML = products.map(p => `
+                <div class="product-item" onclick="toggleProduct(${p.id})">
+                    <input type="checkbox" class="product-checkbox" id="product-${p.id}">
+                    <div class="product-thumb">${p.emoji}</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">${p.name}</div>
+                        <div style="color: #666; font-size: 14px;">السعر: ${p.price} د.أ</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleProduct(id) {
+            const checkbox = document.getElementById(`product-${id}`);
+            const item = checkbox.parentElement;
+            
+            if (selectedProducts.has(id)) {
+                selectedProducts.delete(id);
+                checkbox.checked = false;
+                item.classList.remove('selected');
+            } else {
+                selectedProducts.add(id);
+                checkbox.checked = true;
+                item.classList.add('selected');
+            }
+            
+            document.getElementById('selectedCount').textContent = selectedProducts.size;
+        }
+
+        function selectDiscountType(card, type) {
+            document.querySelectorAll('.discount-type-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        function changeStep(direction) {
+            currentStep += direction;
+            if (currentStep < 1) currentStep = 1;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(s => s.style.display = 'none');
+            // Show current step
+            document.getElementById(`step${currentStep}`).style.display = 'block';
+            
+            // Update wizard indicators
+            document.querySelectorAll('.step').forEach((step, i) => {
+                step.classList.remove('active', 'completed');
+                if (i + 1 < currentStep) step.classList.add('completed');
+                if (i + 1 === currentStep) step.classList.add('active');
+            });
+            
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'block' : 'none';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'block' : 'none';
+        }
+
+        document.getElementById('discountForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('تم إنشاء الخصم بنجاح! ✓');
+            location.href = '05_dashboard_home.html';
+        });
+
+        renderProducts();
+    </script>
+</body>
+</html>

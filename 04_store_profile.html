@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف التعريفي للمتجر - مطعم لا بيلا فيستا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #FFD23F;
+            --success: #06A77D;
+            --danger: #D62828;
+            --dark: #212529;
+            --light: #F8F9FA;
+            --gray: #6c757d;
+            --light-gray: #E9ECEF;
+            --shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #FAFBFC;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--danger);
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Store Banner */
+        .store-banner {
+            height: 300px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #003D6E 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .store-banner-content {
+            position: relative;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .store-banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .store-logo-container {
+            position: absolute;
+            bottom: -60px;
+            right: 40px;
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border: 6px solid white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .store-logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .edit-banner-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .edit-banner-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Store Info Section */
+        .store-info-section {
+            padding: 80px 0 32px;
+        }
+
+        .store-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .store-title h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .store-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1EBE55;
+            transform: translateY(-2px);
+        }
+
+        .btn-phone {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-phone:hover {
+            background: #003D6E;
+            transform: translateY(-2px);
+        }
+
+        .btn-website {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-website:hover {
+            background: #E55A2A;
+            transform: translateY(-2px);
+        }
+
+        .btn-follow {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-follow:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #049166;
+            transform: translateY(-2px);
+        }
+
+        .store-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .edit-description-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .store-description:hover .edit-description-btn {
+            opacity: 1;
+        }
+
+        .store-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 2px solid var(--light-gray);
+            margin: 32px 0;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .tab {
+            padding: 16px 0;
+            cursor: pointer;
+            font-weight: 700;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-badge {
+            position: absolute;
+            top: 8px;
+            left: -8px;
+            background: var(--danger);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .final-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* About Store Section */
+        .about-section {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            margin: 32px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .about-item {
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--radius);
+            border-right: 4px solid var(--primary);
+        }
+
+        .about-item h4 {
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            margin: 32px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .review-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .review-date {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .review-rating {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* Store Management Panel */
+        .management-panel {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            margin: 32px 0;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .panel-title {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .panel-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .panel-item {
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .panel-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .panel-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .panel-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            position: relative;
+            animation: modalFade 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--dark);
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(100px); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .store-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .store-title-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .store-logo-container {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+                right: 20px;
+                bottom: -50px;
+            }
+
+            .store-info-section {
+                padding: 60px 0 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .store-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-main">
+            <div class="logo" onclick="goToHome()">
+                <i class="fas fa-store"></i>
+                الس<span>وق</span>
+            </div>
+            <div class="breadcrumb">
+                <a onclick="goToHome()">الرئيسية</a>
+                <span>›</span>
+                <a onclick="goToStores()">المتاجر</a>
+                <span>›</span>
+                <span>مطعم لا بيلا فيستا</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Store Banner -->
+    <section class="store-banner">
+        <div class="store-banner-content">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                 alt="مطعم لا بيلا فيستا" class="store-banner-image">
+            <div class="store-logo-container" onclick="editStoreLogo()">
+                🍽️
+            </div>
+            <button class="edit-banner-btn" onclick="editBanner()">
+                <i class="fas fa-camera"></i>
+                تعديل الصورة
+            </button>
+        </div>
+    </section>
+
+    <!-- Store Info Section -->
+    <div class="container">
+        <section class="store-info-section">
+            <div class="store-title-row">
+                <div>
+                    <div>
+                        <h1 style="display: inline;">مطعم لا بيلا فيستا</h1>
+                        <span class="premium-badge">⭐ بريميوم</span>
+                        <button class="btn btn-edit" onclick="editStoreInfo()">
+                            <i class="fas fa-edit"></i>
+                            تعديل
+                        </button>
+                    </div>
+                    <div class="store-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span>4.8 من 5</span>
+                        <span>(2,456 تقييم)</span>
+                    </div>
+                    <p style="color: #999; margin-top: 8px;">
+                        <i class="fas fa-map-marker-alt"></i> عمان - الدوار السابع | 
+                        <i class="fas fa-clock"></i> يفتح من 12:00 ظهراً - 11:00 مساءً
+                    </p>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-whatsapp" onclick="contactViaWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </button>
+                    <button class="btn btn-phone" onclick="callStore()">
+                        <i class="fas fa-phone"></i>
+                        اتصال
+                    </button>
+                    <button class="btn btn-website" onclick="visitWebsite()">
+                        <i class="fas fa-globe"></i>
+                        الموقع
+                    </button>
+                    <button class="btn btn-follow" onclick="toggleFollow()">
+                        <i class="fas fa-heart"></i>
+                        متابعة
+                    </button>
+                </div>
+            </div>
+
+            <div class="store-description">
+                <button class="edit-description-btn" onclick="editDescription()">
+                    <i class="fas fa-edit"></i>
+                </button>
+                مطعم إيطالي فاخر منذ 2018، متخصص في تقديم أشهى الأطباق الإيطالية الأصلية بأجود المكونات. نفتخر بتقديم تجربة طعام لا تُنسى مع إطلالة بانورامية خلابة على المدينة. فريقنا من الطهاة المحترفين ملتزم بتقديم أعلى معايير الجودة والخدمة.
+            </div>
+
+            <div class="store-stats">
+                <div class="stat-card" onclick="viewProducts()">
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">منتج متوفر</div>
+                </div>
+                <div class="stat-card" onclick="viewFollowers()">
+                    <div class="stat-value">4.2K</div>
+                    <div class="stat-label">متابع</div>
+                </div>
+                <div class="stat-card" onclick="viewSales()">
+                    <div class="stat-value">8.5K</div>
+                    <div class="stat-label">عملية بيع</div>
+                </div>
+                <div class="stat-card" onclick="viewAnalytics()">
+                    <div class="stat-value">3 سنوات</div>
+                    <div class="stat-label">خبرة</div>
+                </div>
+            </div>
+
+            <!-- Store Management Panel (Visible to Store Owner) -->
+            <div class="management-panel" id="managementPanel">
+                <div class="panel-header">
+                    <h3 class="panel-title">لوحة إدارة المتجر</h3>
+                    <div class="panel-actions">
+                        <button class="btn btn-edit" onclick="goToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            لوحة التحكم
+                        </button>
+                        <button class="btn btn-whatsapp" onclick="viewStoreAnalytics()">
+                            <i class="fas fa-chart-line"></i>
+                            التقارير
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-grid">
+                    <div class="panel-item" onclick="addNewProduct()">
+                        <div class="panel-icon">➕</div>
+                        <div class="panel-label">إضافة منتج</div>
+                    </div>
+                    <div class="panel-item" onclick="manageProducts()">
+                        <div class="panel-icon">📦</div>
+                        <div class="panel-label">إدارة المنتجات</div>
+                    </div>
+                    <div class="panel-item" onclick="createDiscount()">
+                        <div class="panel-icon">🏷️</div>
+                        <div class="panel-label">إنشاء خصم</div>
+                    </div>
+                    <div class="panel-item" onclick="manageOrders()">
+                        <div class="panel-icon">🛒</div>
+                        <div class="panel-label">الطلبات</div>
+                    </div>
+                    <div class="panel-item" onclick="viewReviews()">
+                        <div class="panel-icon">⭐</div>
+                        <div class="panel-label">التقييمات</div>
+                    </div>
+                    <div class="panel-item" onclick="editStoreSettings()">
+                        <div class="panel-icon">⚙️</div>
+                        <div class="panel-label">الإعدادات</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('products')">
+                المنتجات (156)
+            </div>
+            <div class="tab" onclick="showTab('offers')">
+                العروض الحالية <span class="tab-badge">23</span>
+            </div>
+            <div class="tab" onclick="showTab('about')">
+                عن المتجر
+            </div>
+            <div class="tab" onclick="showTab('reviews')">
+                التقييمات (2,456)
+            </div>
+            <div class="tab" onclick="showTab('location')">
+                الموقع
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div class="tab-content active" id="productsTab">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; padding: 48px 0;">
+                <button class="btn btn-follow" onclick="loadMoreProducts()" style="font-size: 16px; padding: 14px 32px;">
+                    عرض المزيد من المنتجات
+                </button>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div class="tab-content" id="aboutTab" style="display: none;">
+            <div class="about-section">
+                <h3 style="margin-bottom: 24px; color: var(--primary);">عن المتجر</h3>
+                <div class="about-grid">
+                    <div class="about-item">
+                        <h4><i class="fas fa-history"></i> تاريخنا</h4>
+                        <p>تأسس المطعم عام 2018 بهدف تقديم تجربة طعام إيطالية أصلية في الأردن.</p>
+                    </div>
+                    <div class="about-item">
+                        <h4><i class="fas fa-bullseye"></i> رؤيتنا</h4>
+                        <p>أن نكون الوجهة المفضلة لعشاق المطبخ الإيطالي في المنطقة.</p>
+                    </div>
+                    <div class="about-item">
+                        <h4><i class="fas fa-award"></i> جوائزنا</h4>
+                        <p>أفضل مطعم إيطالي في الأردن 2022، 2023، 2024.</p>
+                    </div>
+                    <div class="about-item">
+                        <h4><i class="fas fa-users"></i> فريقنا</h4>
+                        <p>طهاة محترفون من إيطاليا مع أكثر من 50 عاماً من الخبرة المجمعة.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 32px;">
+                    <h4 style="margin-bottom: 16px;">معلومات الاتصال</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div>
+                            <strong><i class="fas fa-phone"></i> الهاتف:</strong>
+                            <p style="margin-top: 4px;">+962 6 123 4567</p>
+                        </div>
+                        <div>
+                            <strong><i class="fas fa-envelope"></i> البريد:</strong>
+                            <p style="margin-top: 4px;">info@labellavista.jo</p>
+                        </div>
+                        <div>
+                            <strong><i class="fas fa-clock"></i> ساعات العمل:</strong>
+                            <p style="margin-top: 4px;">12:00 ظهراً - 11:00 مساءً</p>
+                        </div>
+                        <div>
+                            <strong><i class="fas fa-map-marker-alt"></i> العنوان:</strong>
+                            <p style="margin-top: 4px;">عمان - الدوار السابع</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="tab-content" id="reviewsTab" style="display: none;">
+            <div class="reviews-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h3 style="color: var(--primary);">تقييمات العملاء</h3>
+                    <button class="btn btn-primary" onclick="addReview()">
+                        <i class="fas fa-plus"></i>
+                        أضف تقييمك
+                    </button>
+                </div>
+                
+                <div id="reviewsList">
+                    <!-- Reviews will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Store Modal -->
+    <div class="modal" id="editStoreModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeEditStoreModal()">&times;</button>
+            <h2 style="margin-bottom: 20px; color: var(--primary);">تعديل معلومات المتجر</h2>
+            <form id="editStoreForm">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">اسم المتجر</label>
+                    <input type="text" id="editStoreName" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: 8px; font-family: 'Cairo', sans-serif;" value="مطعم لا بيلا فيستا" required>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">وصف المتجر</label>
+                    <textarea id="editStoreDescription" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: 8px; font-family: 'Cairo', sans-serif; min-height: 150px;" required>مطعم إيطالي فاخر منذ 2018، متخصص في تقديم أشهى الأطباق الإيطالية الأصلية بأجود المكونات. نفتخر بتقديم تجربة طعام لا تُنسى مع إطلالة بانورامية خلابة على المدينة.</textarea>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">ساعات العمل</label>
+                    <input type="text" id="editStoreHours" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: 8px; font-family: 'Cairo', sans-serif;" value="12:00 ظهراً - 11:00 مساءً" required>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">رقم الهاتف</label>
+                    <input type="tel" id="editStorePhone" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: 8px; font-family: 'Cairo', sans-serif;" value="+962 6 123 4567" required>
+                </div>
+                
+                <button type="submit" style="width: 100%; background-color: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: var(--transition); margin-top: 10px;">
+                    حفظ التعديلات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const storeProducts = [
+            {
+                id: 1,
+                name: 'وجبة عشاء فاخرة لشخصين',
+                price: 49.99,
+                oldPrice: 200,
+                discount: 75,
+                image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'عشاء'
+            },
+            {
+                id: 2,
+                name: 'بيتزا مارغريتا كبيرة',
+                price: 15,
+                oldPrice: 30,
+                discount: 50,
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'بيتزا'
+            },
+            {
+                id: 3,
+                name: 'سلطة سيزر بالدجاج',
+                price: 12,
+                oldPrice: null,
+                discount: null,
+                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'سلطات'
+            },
+            {
+                id: 4,
+                name: 'تيراميسو إيطالي أصلي',
+                price: 7,
+                oldPrice: 10,
+                discount: 30,
+                image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'حلويات'
+            },
+            {
+                id: 5,
+                name: 'باستا كاربونارا',
+                price: 18,
+                oldPrice: null,
+                discount: null,
+                image: 'https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'باستا'
+            },
+            {
+                id: 6,
+                name: 'لازانيا باللحم',
+                price: 17.60,
+                oldPrice: 22,
+                discount: 20,
+                image: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'لازانيا'
+            },
+            {
+                id: 7,
+                name: 'ريزوتو بالفطر',
+                price: 16,
+                oldPrice: null,
+                discount: null,
+                image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'أرز'
+            },
+            {
+                id: 8,
+                name: 'تشيز كيك نيويورك',
+                price: 6.75,
+                oldPrice: 9,
+                discount: 25,
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                category: 'حلويات'
+            }
+        ];
+
+        const reviews = [
+            {
+                id: 1,
+                name: 'محمد أحمد',
+                date: 'قبل 3 أيام',
+                rating: 5,
+                comment: 'تجربة رائعة! الطعام كان لذيذًا والخدمة ممتازة. الإطلالة على المدينة تضيف سحرًا خاصًا للعشاء.'
+            },
+            {
+                id: 2,
+                name: 'سارة محمد',
+                date: 'قبل أسبوع',
+                rating: 4.5,
+                comment: 'عشاء رومانسي جميل جداً. الأسعار معقولة جداً مقارنة بالجودة المقدمة. أنصح بشدة!'
+            },
+            {
+                id: 3,
+                name: 'أحمد خالد',
+                date: 'قبل أسبوعين',
+                rating: 5,
+                comment: 'أفضل مطعم إيطالي في الأردن! النكهات أصيلة والخدمة في قمة الاحترافية.'
+            },
+            {
+                id: 4,
+                name: 'لينا عبدالله',
+                date: 'قبل شهر',
+                rating: 4,
+                comment: 'تجربة جميلة، الطعام لذيذ ولكن الانتظار كان طويلاً قليلاً.'
+            }
+        ];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const reviewsList = document.getElementById('reviewsList');
+        const editStoreModal = document.getElementById('editStoreModal');
+        const managementPanel = document.getElementById('managementPanel');
+
+        // Check if user is store owner
+        const isStoreOwner = true; // In real app, this would check authentication
+
+        // Initialize
+        function init() {
+            renderProducts();
+            renderReviews();
+            
+            // Show management panel only for store owner
+            if (!isStoreOwner) {
+                managementPanel.style.display = 'none';
+            }
+            
+            // Add toast CSS
+            addToastStyles();
+        }
+
+        // Render products
+        function renderProducts() {
+            productsGrid.innerHTML = storeProducts.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.discount ? `<div class="discount-badge">${product.discount}%</div>` : ''}
+                        ${isStoreOwner ? `
+                            <div class="product-actions">
+                                <button class="action-btn" onclick="event.stopPropagation(); editProduct(${product.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn" onclick="event.stopPropagation(); deleteProduct(${product.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="price-section">
+                            ${product.oldPrice ? `<span class="original-price">${product.oldPrice} د.أ</span>` : ''}
+                            <span class="final-price">${product.price} د.أ</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render reviews
+        function renderReviews() {
+            reviewsList.innerHTML = reviews.map(review => `
+                <div class="review-item">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">${review.name.charAt(0)}</div>
+                        <div>
+                            <div class="reviewer-name">${review.name}</div>
+                            <div class="review-date">${review.date}</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        ${'★'.repeat(Math.floor(review.rating))}${review.rating % 1 ? '½' : ''}${'☆'.repeat(5 - Math.ceil(review.rating))}
+                    </div>
+                    <p>${review.comment}</p>
+                    ${isStoreOwner ? `
+                        <div style="margin-top: 8px;">
+                            <button onclick="replyToReview(${review.id})" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 14px;">
+                                <i class="fas fa-reply"></i> رد
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Navigation functions
+        function goToHome() {
+            window.location.href = '01_user_homepage.html';
+        }
+
+        function goToStores() {
+            window.location.href = '01_user_homepage.html#stores';
+        }
+
+        function goToDashboard() {
+            window.location.href = '05_dashboard_home.html';
+        }
+
+        // Tab functions
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}Tab`).style.display = 'block';
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Store management functions
+        function editStoreInfo() {
+            editStoreModal.style.display = 'flex';
+        }
+
+        function closeEditStoreModal() {
+            editStoreModal.style.display = 'none';
+        }
+
+        function editBanner() {
+            showToast('جاري فتح صفحة تعديل صورة الغلاف...');
+        }
+
+        function editStoreLogo() {
+            showToast('جاري فتح صفحة تعديل الشعار...');
+        }
+
+        function editDescription() {
+            showToast('جاري فتح صفحة تعديل الوصف...');
+        }
+
+        function editStoreSettings() {
+            showToast('جاري فتح إعدادات المتجر...');
+        }
+
+        // Product management functions
+        function viewProduct(productId) {
+            showToast(`جاري فتح صفحة المنتج ${productId}...`);
+        }
+
+        function editProduct(productId) {
+            showToast(`جاري فتح صفحة تعديل المنتج ${productId}...`);
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                showToast('تم حذف المنتج بنجاح');
+            }
+        }
+
+        function addNewProduct() {
+            showToast('جاري فتح صفحة إضافة منتج جديد...');
+            window.location.href = '07_add_product.html';
+        }
+
+        function manageProducts() {
+            showToast('جاري فتح صفحة إدارة المنتجات...');
+            window.location.href = '06_products_management.html';
+        }
+
+        function createDiscount() {
+            showToast('جاري فتح صفحة إنشاء خصم...');
+            window.location.href = '08_create_discount.html';
+        }
+
+        function manageOrders() {
+            showToast('جاري فتح صفحة إدارة الطلبات...');
+        }
+
+        // Store stats functions
+        function viewProducts() {
+            showTab('products');
+        }
+
+        function viewFollowers() {
+            showToast('جاري فتح قائمة المتابعين...');
+        }
+
+        function viewSales() {
+            showToast('جاري فتح تقرير المبيعات...');
+        }
+
+        function viewAnalytics() {
+            showToast('جاري فتح التحليلات...');
+        }
+
+        function viewStoreAnalytics() {
+            showToast('جاري فتح تحليلات المتجر...');
+        }
+
+        // Review functions
+        function addReview() {
+            showToast('جاري فتح صفحة إضافة تقييم...');
+        }
+
+        function viewReviews() {
+            showTab('reviews');
+        }
+
+        function replyToReview(reviewId) {
+            const reply = prompt('اكتب ردك على التقييم:');
+            if (reply) {
+                showToast('تم إرسال الرد بنجاح');
+            }
+        }
+
+        // Contact functions
+        function contactViaWhatsApp() {
+            const message = encodeURIComponent('مرحباً، أنا مهتم بالمنتجات من مطعم لا بيلا فيستا');
+            window.open(`https://wa.me/96261234567?text=${message}`, '_blank');
+        }
+
+        function callStore() {
+            window.location.href = 'tel:+96261234567';
+        }
+
+        function visitWebsite() {
+            window.open('https://labellavista.jo', '_blank');
+        }
+
+        function toggleFollow() {
+            const btn = document.querySelector('.btn-follow');
+            if (btn.innerHTML.includes('متابعة')) {
+                btn.innerHTML = '<i class="fas fa-check"></i> متابعة';
+                btn.style.background = var('--success');
+                btn.style.borderColor = var('--success');
+                showToast('تمت متابعة المتجر');
+            } else {
+                btn.innerHTML = '<i class="fas fa-heart"></i> متابعة';
+                btn.style.background = 'white';
+                btn.style.borderColor = var('--primary');
+                showToast('تم إلغاء متابعة المتجر');
+            }
+        }
+
+        // Load more products
+        function loadMoreProducts() {
+            showToast('جاري تحميل المزيد من المنتجات...');
+        }
+
+        // Form handlers
+        document.getElementById('editStoreForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('تم حفظ تعديلات المتجر بنجاح');
+            closeEditStoreModal();
+        });
+
+        // Toast notification function
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Add toast styles
+        function addToastStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOut {
+                    from { transform: translateY(0); opacity: 1; }
+                    to { transform: translateY(100px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === editStoreModal) {
+                closeEditStoreModal();
+            }
+        });
+
+        // Initialize the page
+        init();
+    </script>
+</body>
+</html>

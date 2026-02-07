@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #FFD23F;
+            --success: #06A77D;
+            --danger: #D62828;
+            --dark: #212529;
+            --light: #F8F9FA;
+            --gray: #6c757d;
+            --light-gray: #E9ECEF;
+            --shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #F8F9FA;
+            color: var(--dark);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--dark);
+            color: white;
+            padding: 24px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 16px 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-right: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            background: rgba(255,107,53,0.1);
+            border-right-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .main-content {
+            margin-right: 280px;
+            flex: 1;
+            padding: 32px;
+            transition: var(--transition);
+        }
+
+        .top-bar {
+            background: white;
+            padding: 24px 32px;
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .welcome-text {
+            color: var(--gray);
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), #E55A2A);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .stat-trend {
+            font-size: 14px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            padding: 20px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .action-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .activity-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 8px;
+        }
+
+        /* Store Status */
+        .store-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(6, 167, 125, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--success);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Subscription Info */
+        .subscription-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 24px;
+        }
+
+        .subscription-tier {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subscription-details {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .upgrade-btn {
+            background: white;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-top: 12px;
+            display: inline-block;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upgrade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+
+            .nav-text, .logo span:not(:first-child) {
+                display: none;
+            }
+
+            .main-content {
+                margin-right: 80px;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--dark);
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(100px); opacity: 0; }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--light-gray);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>متجري</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">لوحة التحكم</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('products')">
+                    <i class="fas fa-box"></i>
+                    <span class="nav-text">المنتجات</span>
+                    <span class="notification-badge">3</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('discounts')">
+                    <i class="fas fa-tag"></i>
+                    <span class="nav-text">الخصومات</span>
+                    <span class="notification-badge">1</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('orders')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="nav-text">الطلبات</span>
+                    <span class="notification-badge">5</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('analytics')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="nav-text">التقارير</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('customers')">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">العملاء</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-text">الإعدادات</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('subscription')">
+                    <i class="fas fa-crown"></i>
+                    <span class="nav-text">الاشتراك</span>
+                </li>
+                <li class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">تسجيل الخروج</span>
+                </li>
+            </ul>
+
+            <!-- Store Status -->
+            <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div class="store-status">
+                    <div class="status-dot"></div>
+                    <span style="font-size: 14px;">متجرك نشط</span>
+                </div>
+            </div>
+
+            <!-- Subscription Info -->
+            <div class="subscription-info">
+                <div class="subscription-tier">باقة بريميوم</div>
+                <div class="subscription-details">156/200 منتج نشط</div>
+                <div class="subscription-details">ينتهي في 15/03/2026</div>
+                <div class="upgrade-btn" onclick="upgradeSubscription()">
+                    <i class="fas fa-crown"></i> ترقية
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div>
+                    <h1 class="page-title">مرحباً بك، مطعم لا بيلا فيستا! 👋</h1>
+                    <p class="welcome-text">إليك نظرة سريعة على أداء متجرك اليوم</p>
+                </div>
+                <button class="btn btn-primary" onclick="addNewProduct()">
+                    <i class="fas fa-plus"></i>
+                    إضافة منتج جديد
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <i class="fas fa-eye"></i>
+                        إجمالي المشاهدات
+                    </div>
+                    <div class="stat-value">12,453</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        12% من الأسبوع الماضي
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <i class="fas fa-comments"></i>
+                        عمليات التواصل
+                    </div>
+                    <div class="stat-value">342</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        8% من الأسبوع الماضي
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <i class="fas fa-box"></i>
+                        المنتجات النشطة
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-trend">
+                        من أصل 200 (بريميوم)
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <i class="fas fa-chart-line"></i>
+                        معدل التفاعل
+                    </div>
+                    <div class="stat-value">2.7%</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        أعلى من المتوسط
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Quick Actions -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">أداء المنتجات - آخر 30 يوم</h3>
+                        <select style="padding: 8px 12px; border: 2px solid var(--light-gray); border-radius: 6px; font-family: 'Cairo', sans-serif;" onchange="updateChart(this.value)">
+                            <option>الأسبوع الماضي</option>
+                            <option>الشهر الماضي</option>
+                            <option>3 أشهر</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <div style="text-align: center; color: var(--gray); font-size: 14px;">
+                        <i class="fas fa-info-circle"></i> انقر على الرسم البياني للحصول على تفاصيل أكثر
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إجراءات سريعة</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="action-btn" onclick="addNewProduct()">
+                            <div class="action-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="action-label">إضافة منتج</div>
+                        </div>
+                        <div class="action-btn" onclick="createDiscount()">
+                            <div class="action-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="action-label">إنشاء خصم</div>
+                        </div>
+                        <div class="action-btn" onclick="viewAnalytics()">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="action-label">عرض التقارير</div>
+                        </div>
+                        <div class="action-btn" onclick="updateProfile()">
+                            <div class="action-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="action-label">تحديث الملف</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">النشاط الأخير</h3>
+                    <button class="btn" style="background: var(--light); color: var(--dark); padding: 8px 16px;" onclick="viewAllActivity()">
+                        عرض الكل
+                    </button>
+                </div>
+                <div id="activityList">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Performance Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-lightbulb"></i>
+                        نصائح لتحسين الأداء
+                    </h3>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+                    <div style="padding: 16px; background: rgba(255, 107, 53, 0.1); border-radius: 8px; border-right: 4px solid var(--primary);">
+                        <div style="font-weight: 700; margin-bottom: 8px;">أضف صوراً جذابة</div>
+                        <div style="color: var(--gray); font-size: 14px;">تحسين صور المنتجات يزيد من معدل التفاعل بنسبة 40%</div>
+                    </div>
+                    <div style="padding: 16px; background: rgba(0, 78, 137, 0.1); border-radius: 8px; border-right: 4px solid var(--secondary);">
+                        <div style="font-weight: 700; margin-bottom: 8px;">إنشاء خصومات</div>
+                        <div style="color: var(--gray); font-size: 14px;">العروض الترويجية تزيد المبيعات بنسبة 60%</div>
+                    </div>
+                    <div style="padding: 16px; background: rgba(6, 167, 125, 0.1); border-radius: 8px; border-right: 4px solid var(--success);">
+                        <div style="font-weight: 700; margin-bottom: 8px;">رد سريع</div>
+                        <div style="color: var(--gray); font-size: 14px;">الرد خلال 5 دقائق يزيد فرص البيع بنسبة 80%</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mainContent = document.querySelector('.main-content');
+        const loading = document.querySelector('.loading');
+        const activityList = document.getElementById('activityList');
+
+        // Sample activity data
+        const activities = [
+            {
+                icon: 'fa-comment',
+                title: 'عميل جديد تواصل معك',
+                description: 'منذ 5 دقائق - "وجبة عشاء فاخرة لشخصين"',
+                time: '5 دقائق'
+            },
+            {
+                icon: 'fa-eye',
+                title: 'تم عرض منتج 23 مرة',
+                description: 'منذ ساعة - "بيتزا مارغريتا كبيرة"',
+                time: 'ساعة'
+            },
+            {
+                icon: 'fa-tag',
+                title: 'خصم جديد بدأ',
+                description: 'منذ ساعتين - خصم 75% على العشاء الفاخر',
+                time: 'ساعتين'
+            },
+            {
+                icon: 'fa-shopping-cart',
+                title: 'طلب جديد مكتمل',
+                description: 'منذ 3 ساعات - قيمة الطلب: 89.99 د.أ',
+                time: '3 ساعات'
+            },
+            {
+                icon: 'fa-star',
+                title: 'تقييم جديد 5 نجوم',
+                description: 'منذ 5 ساعات - "تجربة رائعة!"',
+                time: '5 ساعات'
+            }
+        ];
+
+        // Render activities
+        function renderActivities() {
+            activityList.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div style="color: var(--gray); font-size: 14px;">${activity.description}</div>
+                        <div class="activity-time">منذ ${activity.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Sidebar toggle functionality
+        sidebarToggle.addEventListener('click', () => {
+            if (sidebar.style.width === '280px' || window.innerWidth > 1024) {
+                sidebar.style.width = '80px';
+                mainContent.style.marginRight = '80px';
+                document.querySelectorAll('.nav-text').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.logo span:not(:first-child)').forEach(el => el.style.display = 'none');
+            } else {
+                sidebar.style.width = '280px';
+                mainContent.style.marginRight = '280px';
+                document.querySelectorAll('.nav-text').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.logo span:not(:first-child)').forEach(el => el.style.display = 'inline');
+            }
+        });
+
+        // Navigation functions
+        function navigateTo(page) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Add active class to clicked item
+            event.currentTarget.classList.add('active');
+
+            // Simulate navigation with toast
+            showToast(`جاري الانتقال إلى ${getPageName(page)}...`);
+
+            // In a real app, this would load the page content
+            setTimeout(() => {
+                if (page === 'products') {
+                    window.location.href = '06_products_management.html';
+                } else if (page === 'discounts') {
+                    window.location.href = '08_create_discount.html';
+                }
+            }, 500);
+        }
+
+        function getPageName(page) {
+            const pages = {
+                'dashboard': 'لوحة التحكم',
+                'products': 'المنتجات',
+                'discounts': 'الخصومات',
+                'orders': 'الطلبات',
+                'analytics': 'التقارير',
+                'customers': 'العملاء',
+                'settings': 'الإعدادات',
+                'subscription': 'الاشتراك'
+            };
+            return pages[page] || page;
+        }
+
+        // Action functions
+        function addNewProduct() {
+            showToast('جاري فتح صفحة إضافة منتج جديد...');
+            setTimeout(() => {
+                window.location.href = '07_add_product.html';
+            }, 500);
+        }
+
+        function createDiscount() {
+            showToast('جاري فتح صفحة إنشاء خصم...');
+            setTimeout(() => {
+                window.location.href = '08_create_discount.html';
+            }, 500);
+        }
+
+        function viewAnalytics() {
+            showToast('جاري تحميل التقارير...');
+            // In a real app, this would load analytics
+        }
+
+        function updateProfile() {
+            showToast('جاري فتح صفحة تحديث الملف...');
+            // In a real app, this would open profile settings
+        }
+
+        function viewAllActivity() {
+            showToast('جاري تحميل كل الأنشطة...');
+            // In a real app, this would load all activities
+        }
+
+        function upgradeSubscription() {
+            showToast('جاري فتح صفحة ترقية الاشتراك...');
+            // In a real app, this would open subscription upgrade
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                showToast('جاري تسجيل الخروج...');
+                setTimeout(() => {
+                    window.location.href = '01_user_homepage.html';
+                }, 1000);
+            }
+        }
+
+        function updateChart(period) {
+            showToast(`جاري تحديث الرسم البياني للفترة: ${period}`);
+            // In a real app, this would update the chart
+        }
+
+        // Toast notification function
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    existingToast.remove();
+                }, 300);
+            }
+
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(toast);
+
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Simulate chart click
+        document.querySelector('.chart-placeholder').addEventListener('click', () => {
+            showToast('جاري تحميل تفاصيل الرسم البياني...');
+        });
+
+        // Update stats periodically (simulated)
+        function updateStats() {
+            // In a real app, this would fetch new stats from server
+            const views = document.querySelectorAll('.stat-value')[0];
+            const currentViews = parseInt(views.textContent.replace(/,/g, ''));
+            views.textContent = (currentViews + Math.floor(Math.random() * 10)).toLocaleString();
+        }
+
+        // Auto-update stats every 30 seconds
+        setInterval(updateStats, 30000);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loading.style.opacity = '0';
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    renderActivities();
+                }, 500);
+            }, 1000);
+        });
+
+        // Initialize
+        console.log('لوحة تحكم المتجر محملة بنجاح!');
+    </script>
+</body>
+</html>

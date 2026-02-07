@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العروض الساخنة - خصومات تصل إلى 80%</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        :root {
+            --primary-color: #FF6B35; 
+            --secondary-color: #004E89; 
+            --accent-color: #FFD23F;
+            --success-color: #06A77D; 
+            --danger-color: #D62828; 
+            --dark: #212529;
+            --light: #F8F9FA; 
+            --border-color: #E9ECEF;
+            --gradient-hot: linear-gradient(135deg, #D62828 0%, #FF6B35 100%);
+            --gradient-premium: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+        
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background: #FAFBFC; 
+            color: var(--dark); 
+            line-height: 1.6;
+        }
+        
+        /* Improved Header */
+        .top-notice-bar {
+            background: var(--gradient-hot);
+            color: white;
+            padding: 8px 0;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .top-notice-bar::before {
+            content: '🔥';
+            margin-left: 8px;
+            animation: fire 1s infinite alternate;
+        }
+        
+        @keyframes fire {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+        
+        .top-notice-bar .countdown {
+            display: inline-block;
+            background: rgba(0,0,0,0.2);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-right: 15px;
+            font-weight: 700;
+        }
+        
+        header { 
+            background: white; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        
+        .header-main { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 16px 24px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .logo { 
+            font-family: 'Tajawal', sans-serif; 
+            font-size: 32px; 
+            font-weight: 800; 
+            color: var(--primary-color); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo .fire-icon {
+            color: var(--danger-color);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background: var(--light);
+            color: var(--primary-color);
+        }
+        
+        .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .user-actions a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .user-actions a:hover {
+            background: var(--light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .cart-btn {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 11px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* Page Hero */
+        .page-hero { 
+            background: var(--gradient-hot); 
+            color: white; 
+            padding: 80px 24px; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+        
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+        
+        .page-hero h1 { 
+            font-size: 48px; 
+            font-weight: 800; 
+            margin-bottom: 16px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-hero p { 
+            font-size: 20px; 
+            opacity: 0.95; 
+            max-width: 600px;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 32px 24px; 
+        }
+        
+        /* Filter Bar */
+        .filter-bar { 
+            background: white; 
+            padding: 24px; 
+            border-radius: 16px; 
+            margin-bottom: 32px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            position: sticky; 
+            top: 120px; 
+            z-index: 100; 
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-row { 
+            display: flex; 
+            gap: 16px; 
+            align-items: center; 
+            flex-wrap: wrap; 
+        }
+        
+        .filter-group { 
+            flex: 1; 
+            min-width: 200px; 
+        }
+        
+        .filter-label { 
+            font-size: 14px; 
+            font-weight: 600; 
+            color: #666; 
+            margin-bottom: 8px; 
+            display: block; 
+        }
+        
+        .filter-select { 
+            width: 100%; 
+            padding: 12px 16px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 8px; 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 15px;
+            transition: all 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .filter-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+            outline: none;
+        }
+        
+        .filter-chips { 
+            display: flex; 
+            gap: 8px; 
+            flex-wrap: wrap; 
+            margin-top: 16px; 
+        }
+        
+        .chip { 
+            background: var(--light); 
+            padding: 10px 18px; 
+            border-radius: 50px; 
+            border: 2px solid transparent; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .chip.active, .chip:hover { 
+            background: var(--danger-color); 
+            color: white; 
+            border-color: var(--danger-color); 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.3);
+        }
+        
+        /* Results Header */
+        .results-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 24px; 
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .results-count { 
+            font-size: 18px; 
+            color: #666; 
+        }
+        
+        .results-count strong {
+            color: var(--danger-color);
+            font-size: 24px;
+        }
+        
+        .sort-select { 
+            padding: 10px 16px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 8px; 
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sort-select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        /* Products Grid */
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card { 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            transition: all 0.3s; 
+            cursor: pointer; 
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        
+        .product-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 16px 40px rgba(0,0,0,0.15); 
+            border-color: var(--primary-color);
+        }
+        
+        .product-image { 
+            position: relative; 
+            padding-top: 75%; 
+            overflow: hidden; 
+            background: #f5f5f5; 
+        }
+        
+        .product-image img { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s; 
+        }
+        
+        .product-card:hover .product-image img { 
+            transform: scale(1.1); 
+        }
+        
+        .discount-badge { 
+            position: absolute; 
+            top: 12px; 
+            right: 12px; 
+            background: var(--danger-color); 
+            color: white; 
+            padding: 8px 16px; 
+            border-radius: 8px; 
+            font-weight: 800; 
+            font-size: 18px; 
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.4); 
+            z-index: 5; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .discount-badge.mega { 
+            background: #FF0000; 
+            font-size: 20px; 
+            animation: pulse 2s infinite; 
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.05); } 
+        }
+        
+        .timer-badge { 
+            position: absolute; 
+            bottom: 12px; 
+            left: 12px; 
+            right: 12px; 
+            background: rgba(0,0,0,0.85); 
+            color: white; 
+            padding: 8px; 
+            border-radius: 8px; 
+            font-size: 11px; 
+            text-align: center; 
+            backdrop-filter: blur(10px);
+            z-index: 5;
+        }
+        
+        .timer { 
+            display: flex; 
+            justify-content: center; 
+            gap: 6px; 
+            margin-top: 4px; 
+            font-size: 14px; 
+            font-weight: 800; 
+            color: var(--accent-color); 
+        }
+        
+        .product-info { 
+            padding: 20px; 
+        }
+        
+        .product-name { 
+            font-weight: 700; 
+            font-size: 16px; 
+            margin-bottom: 8px; 
+            color: var(--dark); 
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .store-name { 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+            color: #666; 
+            font-size: 14px; 
+            margin-bottom: 12px; 
+        }
+        
+        .premium-badge { 
+            background: var(--gradient-premium); 
+            color: white; 
+            font-size: 10px; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-weight: 700; 
+        }
+        
+        .price-section { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            margin-bottom: 12px; 
+        }
+        
+        .original-price { 
+            text-decoration: line-through; 
+            color: #999; 
+            font-size: 16px; 
+        }
+        
+        .final-price { 
+            font-size: 24px; 
+            font-weight: 800; 
+            color: var(--primary-color); 
+        }
+        
+        .savings { 
+            background: var(--success-color); 
+            color: white; 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            font-weight: 700; 
+            display: inline-block;
+        }
+        
+        .view-more-btn {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            padding: 16px 32px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .view-more-btn:hover {
+            background: #E55A2A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: white;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-btn.active, .page-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 1024px) {
+            .products-grid { 
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 32px; }
+            .page-hero { padding: 60px 20px; }
+            .stats-bar { flex-direction: column; gap: 20px; }
+            .stat-number { font-size: 28px; }
+            .filter-row { flex-direction: column; }
+            .products-grid { grid-template-columns: 1fr; }
+            .header-main { flex-direction: column; gap: 16px; }
+            .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+            .user-actions { width: 100%; justify-content: center; }
+            .results-header { flex-direction: column; align-items: flex-start; }
+        }
+        
+        @media (max-width: 480px) {
+            .page-hero h1 { font-size: 28px; }
+            .filter-chips { justify-content: center; }
+            .chip { padding: 8px 12px; font-size: 13px; }
+            .discount-badge { font-size: 16px; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Notice Bar -->
+    <div class="top-notice-bar">
+        🎊 العروض الساخنة تنتهي خلال: <span class="countdown" id="globalTimer">23:45:30</span> - خصومات تصل إلى 80% لفترة محدودة!
+    </div>
+
+    <!-- Main Header -->
+    <header>
+        <div class="header-main">
+            <a href="01_user_homepage.html" class="logo">
+                <i class="fas fa-fire fire-icon"></i>
+                السوق
+            </a>
+            
+            <div class="nav-links">
+                <a href="01_user_homepage.html" class="nav-link">الرئيسية</a>
+                <a href="03_hot_deals.html" class="nav-link active">العروض الساخنة</a>
+                <a href="#" class="nav-link">المتاجر</a>
+                <a href="#" class="nav-link">الفئات</a>
+                <a href="#" class="nav-link">المفضلة</a>
+                <a href="#" class="nav-link">طلباتي</a>
+            </div>
+            
+            <div class="user-actions">
+                <a href="#" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <a href="#">
+                    <i class="fas fa-bell"></i>
+                </a>
+                <a href="#">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <h1>🔥 العروض الساخنة ⚡</h1>
+        <p>استمتع بخصومات حصرية تصل إلى 80% على أفضل المنتجات والخدمات - لفترة محدودة فقط!</p>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="activeDeals">247</div>
+                <div class="stat-label">عرض نشط</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="endingSoon">58</div>
+                <div class="stat-label">تنتهي قريباً</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="premiumStores">42</div>
+                <div class="stat-label">متجر بريميوم</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">التصنيف</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">جميع التصنيفات</option>
+                        <option value="restaurant">مطاعم</option>
+                        <option value="clothing">ملابس</option>
+                        <option value="electronics">إلكترونيات</option>
+                        <option value="home">منزل وديكور</option>
+                        <option value="beauty">تجميل وعناية</option>
+                        <option value="health">صحة ورياضة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">الموقع</label>
+                    <select class="filter-select" id="locationFilter">
+                        <option value="all">جميع المناطق</option>
+                        <option value="amman">عمان</option>
+                        <option value="irbid">إربد</option>
+                        <option value="zarqa">الزرقاء</option>
+                        <option value="aqaba">العقبة</option>
+                        <option value="madaba">مأدبا</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">نطاق السعر</label>
+                    <select class="filter-select" id="priceFilter">
+                        <option value="all">أي سعر</option>
+                        <option value="0-25">أقل من 25 د.أ</option>
+                        <option value="25-50">25 - 50 د.أ</option>
+                        <option value="50-100">50 - 100 د.أ</option>
+                        <option value="100+">أكثر من 100 د.أ</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-chips" id="filterChips">
+                <div class="chip active" data-filter="all">كل العروض</div>
+                <div class="chip" data-filter="70">70%+ خصم 🔥</div>
+                <div class="chip" data-filter="60">60%+ خصم</div>
+                <div class="chip" data-filter="50">50%+ خصم</div>
+                <div class="chip" data-filter="ending">ينتهي اليوم ⏰</div>
+                <div class="chip" data-filter="premium">متاجر بريميوم ⭐</div>
+            </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="results-header">
+            <div class="results-count">عرض <strong id="resultsCount">20</strong> منتج من أصل <strong>247</strong> منتج بخصومات مذهلة</div>
+            <select class="sort-select" id="sortSelect">
+                <option value="discount">الترتيب: الأعلى خصماً</option>
+                <option value="newest">الأحدث</option>
+                <option value="price-low">السعر: من الأقل للأعلى</option>
+                <option value="price-high">السعر: من الأعلى للأقل</option>
+                <option value="popular">الأكثر مبيعاً</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- View More Button -->
+        <button class="view-more-btn" id="viewMoreBtn">عرض المزيد من العروض</button>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+        </div>
+    </div>
+
+    <script>
+        // المنتجات الحقيقية مع صور حقيقية
+        const allProducts = [
+            // مطاعم
+            { 
+                id: 1, 
+                name: 'وجبة عشاء فاخرة لشخصين - مطعم لا بيلا فيستا', 
+                store: 'مطعم لا بيلا فيستا', 
+                premium: true, 
+                oldPrice: 200, 
+                newPrice: 49.99, 
+                discount: 75, 
+                image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'restaurant',
+                location: 'amman',
+                hours: 23, 
+                mins: 45,
+                popular: true,
+                sales: 342
+            },
+            { 
+                id: 2, 
+                name: 'بوفيه إفطار عائلي لـ 4 أشخاص', 
+                store: 'مطعم رويال كافيه', 
+                premium: false, 
+                oldPrice: 120, 
+                newPrice: 59.99, 
+                discount: 50, 
+                image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'restaurant',
+                location: 'irbid',
+                hours: 8, 
+                mins: 15,
+                popular: false,
+                sales: 128
+            },
+            { 
+                id: 3, 
+                name: 'وجبة شاورما دجاج مع مشروب', 
+                store: 'مطعم الشامي', 
+                premium: false, 
+                oldPrice: 15, 
+                newPrice: 8.99, 
+                discount: 40, 
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'restaurant',
+                location: 'zarqa',
+                hours: 16, 
+                mins: 30,
+                popular: true,
+                sales: 456
+            },
+            
+            // ملابس
+            { 
+                id: 4, 
+                name: 'بدلة رجالية كاجوال صيفية', 
+                store: 'متجر الأناقة', 
+                premium: true, 
+                oldPrice: 75, 
+                newPrice: 29.99, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'clothing',
+                location: 'amman',
+                hours: 12, 
+                mins: 30,
+                popular: true,
+                sales: 289
+            },
+            { 
+                id: 5, 
+                name: 'فستان سهرة أسود أنيق', 
+                store: 'بوتيك السيدات', 
+                premium: false, 
+                oldPrice: 180, 
+                newPrice: 71.99, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'clothing',
+                location: 'amman',
+                hours: 3, 
+                mins: 55,
+                popular: false,
+                sales: 98
+            },
+            { 
+                id: 6, 
+                name: 'حذاء رياضي نايك أصلية', 
+                store: 'متجر الرياضة', 
+                premium: true, 
+                oldPrice: 220, 
+                newPrice: 88.00, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'clothing',
+                location: 'irbid',
+                hours: 18, 
+                mins: 20,
+                popular: true,
+                sales: 312
+            },
+            
+            // إلكترونيات
+            { 
+                id: 7, 
+                name: 'سماعات بلوتوث لاسلكية من سامسونج', 
+                store: 'عالم التقنية', 
+                premium: true, 
+                oldPrice: 120, 
+                newPrice: 35.99, 
+                discount: 70, 
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'electronics',
+                location: 'amman',
+                hours: 5, 
+                mins: 18,
+                popular: true,
+                sales: 421
+            },
+            { 
+                id: 8, 
+                name: 'ساعة ذكية رياضية مع شاشة AMOLED', 
+                store: 'متجر الساعات الذكية', 
+                premium: true, 
+                oldPrice: 250, 
+                newPrice: 74.99, 
+                discount: 70, 
+                image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'electronics',
+                location: 'zarqa',
+                hours: 15, 
+                mins: 22,
+                popular: false,
+                sales: 156
+            },
+            { 
+                id: 9, 
+                name: 'شاحن لاسلكي سريع 15 واط', 
+                store: 'إلكترونيات المستقبل', 
+                premium: false, 
+                oldPrice: 45, 
+                newPrice: 18.99, 
+                discount: 58, 
+                image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'electronics',
+                location: 'aqaba',
+                hours: 10, 
+                mins: 5,
+                popular: true,
+                sales: 234
+            },
+            
+            // منزل وديكور
+            { 
+                id: 10, 
+                name: 'طقم أواني طبخ 12 قطعة من تيفال', 
+                store: 'المنزل السعيد', 
+                premium: true, 
+                oldPrice: 300, 
+                newPrice: 89.99, 
+                discount: 70, 
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'home',
+                location: 'amman',
+                hours: 20, 
+                mins: 10,
+                popular: true,
+                sales: 189
+            },
+            { 
+                id: 11, 
+                name: 'سجادة تركية فاخرة 3×4 متر', 
+                store: 'ديكورات الشرق', 
+                premium: false, 
+                oldPrice: 350, 
+                newPrice: 139.99, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'home',
+                location: 'madaba',
+                hours: 14, 
+                mins: 48,
+                popular: false,
+                sales: 67
+            },
+            
+            // تجميل وعناية
+            { 
+                id: 12, 
+                name: 'مجموعة عناية بالبشرة كاملة من لوريال', 
+                store: 'عالم الجمال', 
+                premium: false, 
+                oldPrice: 150, 
+                newPrice: 52.50, 
+                discount: 65, 
+                image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'beauty',
+                location: 'amman',
+                hours: 8, 
+                mins: 42,
+                popular: true,
+                sales: 278
+            },
+            { 
+                id: 13, 
+                name: 'عطر رجالي أرماني 100 مل', 
+                store: 'عطور النخبة', 
+                premium: true, 
+                oldPrice: 280, 
+                newPrice: 112.00, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'beauty',
+                location: 'irbid',
+                hours: 6, 
+                mins: 15,
+                popular: false,
+                sales: 92
+            },
+            
+            // صحة ورياضة
+            { 
+                id: 14, 
+                name: 'مشاية كهربائية قابلة للطي', 
+                store: 'لياقة بلس', 
+                premium: true, 
+                oldPrice: 800, 
+                newPrice: 399.99, 
+                discount: 50, 
+                image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'health',
+                location: 'amman',
+                hours: 22, 
+                mins: 30,
+                popular: false,
+                sales: 45
+            },
+            { 
+                id: 15, 
+                name: 'مكملات بروتين 5 كيلو', 
+                store: 'رياضة وفيتنس', 
+                premium: false, 
+                oldPrice: 120, 
+                newPrice: 59.99, 
+                discount: 50, 
+                image: 'https://images.unsplash.com/photo-1594736797933-d0f9593a283d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'health',
+                location: 'zarqa',
+                hours: 11, 
+                mins: 20,
+                popular: true,
+                sales: 167
+            },
+            
+            // منتجات إضافية
+            { 
+                id: 16, 
+                name: 'نظارة شمسية راي بان أصلية', 
+                store: 'بصريات النور', 
+                premium: false, 
+                oldPrice: 90, 
+                newPrice: 26.99, 
+                discount: 70, 
+                image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'clothing',
+                location: 'aqaba',
+                hours: 6, 
+                mins: 45,
+                popular: true,
+                sales: 203
+            },
+            { 
+                id: 17, 
+                name: 'حقيبة جلدية فاخرة للسفر', 
+                store: 'عالم الحقائب', 
+                premium: false, 
+                oldPrice: 180, 
+                newPrice: 71.99, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'clothing',
+                location: 'madaba',
+                hours: 3, 
+                mins: 55,
+                popular: false,
+                sales: 78
+            },
+            { 
+                id: 18, 
+                name: 'لعبة بلاي ستيشن 5 مع جهاز تحكم', 
+                store: 'ألعاب الفيديو', 
+                premium: true, 
+                oldPrice: 450, 
+                newPrice: 299.99, 
+                discount: 33, 
+                image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'electronics',
+                location: 'amman',
+                hours: 19, 
+                mins: 10,
+                popular: true,
+                sales: 89
+            },
+            { 
+                id: 19, 
+                name: 'كرسي مكتب مريح مع دعم للظهر', 
+                store: 'أثاث المكاتب', 
+                premium: false, 
+                oldPrice: 220, 
+                newPrice: 99.99, 
+                discount: 55, 
+                image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'home',
+                location: 'irbid',
+                hours: 12, 
+                mins: 5,
+                popular: false,
+                sales: 112
+            },
+            { 
+                id: 20, 
+                name: 'كيت أدوات حلاقة كهربائية', 
+                store: 'عالم الرجولة', 
+                premium: true, 
+                oldPrice: 180, 
+                newPrice: 71.99, 
+                discount: 60, 
+                image: 'https://images.unsplash.com/photo-1601628848077-28d5f4d74b9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                category: 'beauty',
+                location: 'zarqa',
+                hours: 7, 
+                mins: 40,
+                popular: true,
+                sales: 156
+            }
+        ];
+
+        // الحالة الحالية للفلترة
+        let currentFilter = 'all';
+        let currentCategory = 'all';
+        let currentLocation = 'all';
+        let currentPriceRange = 'all';
+        let currentSort = 'discount';
+        let currentPage = 1;
+        const productsPerPage = 8;
+
+        // دالة لعرض المنتجات
+        function renderProducts() {
+            let filteredProducts = [...allProducts];
+            
+            // تطبيق الفلاتر
+            if (currentFilter !== 'all') {
+                if (currentFilter === '70') {
+                    filteredProducts = filteredProducts.filter(p => p.discount >= 70);
+                } else if (currentFilter === '60') {
+                    filteredProducts = filteredProducts.filter(p => p.discount >= 60 && p.discount < 70);
+                } else if (currentFilter === '50') {
+                    filteredProducts = filteredProducts.filter(p => p.discount >= 50 && p.discount < 60);
+                } else if (currentFilter === 'ending') {
+                    filteredProducts = filteredProducts.filter(p => p.hours <= 12);
+                } else if (currentFilter === 'premium') {
+                    filteredProducts = filteredProducts.filter(p => p.premium);
+                }
+            }
+            
+            if (currentCategory !== 'all') {
+                filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
+            }
+            
+            if (currentLocation !== 'all') {
+                filteredProducts = filteredProducts.filter(p => p.location === currentLocation);
+            }
+            
+            if (currentPriceRange !== 'all') {
+                if (currentPriceRange === '0-25') {
+                    filteredProducts = filteredProducts.filter(p => p.newPrice <= 25);
+                } else if (currentPriceRange === '25-50') {
+                    filteredProducts = filteredProducts.filter(p => p.newPrice >= 25 && p.newPrice <= 50);
+                } else if (currentPriceRange === '50-100') {
+                    filteredProducts = filteredProducts.filter(p => p.newPrice >= 50 && p.newPrice <= 100);
+                } else if (currentPriceRange === '100+') {
+                    filteredProducts = filteredProducts.filter(p => p.newPrice > 100);
+                }
+            }
+            
+            // تطبيق الترتيب
+            filteredProducts.sort((a, b) => {
+                if (currentSort === 'discount') {
+                    return b.discount - a.discount;
+                } else if (currentSort === 'newest') {
+                    return b.id - a.id;
+                } else if (currentSort === 'price-low') {
+                    return a.newPrice - b.newPrice;
+                } else if (currentSort === 'price-high') {
+                    return b.newPrice - a.newPrice;
+                } else if (currentSort === 'popular') {
+                    return b.sales - a.sales;
+                }
+                return 0;
+            });
+            
+            // تحديث عدد النتائج
+            const resultsCount = filteredProducts.length;
+            document.getElementById('resultsCount').textContent = Math.min(resultsCount, productsPerPage);
+            
+            // حساب الترقيم
+            const totalPages = Math.ceil(resultsCount / productsPerPage);
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const pageProducts = filteredProducts.slice(startIndex, endIndex);
+            
+            // عرض المنتجات
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = pageProducts.map(p => `
+                <div class="product-card" onclick="location.href='02_product_detail.html?id=${p.id}'">
+                    <div class="product-image">
+                        <img src="${p.image}" alt="${p.name}">
+                        <div class="discount-badge ${p.discount >= 70 ? 'mega' : ''}">
+                            🔥 ${p.discount}%
+                        </div>
+                        <div class="timer-badge">
+                            ينتهي خلال: <div class="timer">${p.hours.toString().padStart(2, '0')}س : ${p.mins.toString().padStart(2, '0')}د</div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="store-name">
+                            <span>🏪</span><span>${p.store}</span>
+                            ${p.premium ? '<span class="premium-badge">بريميوم</span>' : ''}
+                        </div>
+                        <div class="price-section">
+                            <span class="original-price">${p.oldPrice.toFixed(2)} د.أ</span>
+                            <span class="final-price">${p.newPrice.toFixed(2)} د.أ</span>
+                        </div>
+                        <div class="savings">✅ توفير ${(p.oldPrice - p.newPrice).toFixed(2)} د.أ (${p.discount}%)</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // تحديث الترقيم
+            updatePagination(totalPages);
+            
+            // تحديث الإحصائيات
+            updateStats(filteredProducts);
+        }
+
+        // دالة تحديث الترقيم
+        function updatePagination(totalPages) {
+            const pagination = document.getElementById('pagination');
+            let html = '';
+            
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            
+            pagination.innerHTML = html;
+            
+            // إضافة معالجات الأحداث لأزرار الصفحات
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPage = parseInt(btn.dataset.page);
+                    renderProducts();
+                });
+            });
+        }
+
+        // دالة تحديث الإحصائيات
+        function updateStats(products) {
+            const endingSoon = products.filter(p => p.hours <= 12).length;
+            const premiumStores = [...new Set(products.filter(p => p.premium).map(p => p.store))].length;
+            
+            document.getElementById('activeDeals').textContent = allProducts.length;
+            document.getElementById('endingSoon').textContent = endingSoon;
+            document.getElementById('premiumStores').textContent = premiumStores;
+        }
+
+        // دالة عداد الوقت العام
+        function updateGlobalTimer() {
+            const timerElement = document.getElementById('globalTimer');
+            let totalSeconds = 23 * 3600 + 45 * 60 + 30; // 23:45:30
+            
+            setInterval(() => {
+                totalSeconds--;
+                if (totalSeconds < 0) totalSeconds = 24 * 3600;
+                
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                
+                timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // تهيئة الأحداث
+        function initEvents() {
+            // فلترة حسب التصنيف
+            document.getElementById('categoryFilter').addEventListener('change', (e) => {
+                currentCategory = e.target.value;
+                currentPage = 1;
+                renderProducts();
+            });
+            
+            // فلترة حسب الموقع
+            document.getElementById('locationFilter').addEventListener('change', (e) => {
+                currentLocation = e.target.value;
+                currentPage = 1;
+                renderProducts();
+            });
+            
+            // فلترة حسب نطاق السعر
+            document.getElementById('priceFilter').addEventListener('change', (e) => {
+                currentPriceRange = e.target.value;
+                currentPage = 1;
+                renderProducts();
+            });
+            
+            // فلترة حسب الأزرار السريعة
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentFilter = chip.dataset.filter;
+                    currentPage = 1;
+                    renderProducts();
+                });
+            });
+            
+            // ترتيب النتائج
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+            
+            // زر عرض المزيد
+            document.getElementById('viewMoreBtn').addEventListener('click', () => {
+                currentPage++;
+                renderProducts();
+            });
+            
+            // تحديث التايمر لكل منتج
+            setInterval(() => {
+                allProducts.forEach(p => {
+                    p.mins--;
+                    if (p.mins < 0) {
+                        p.mins = 59;
+                        p.hours--;
+                        if (p.hours < 0) {
+                            p.hours = 23;
+                        }
+                    }
+                });
+                renderProducts();
+            }, 60000); // تحديث كل دقيقة
+        }
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            initEvents();
+            updateGlobalTimer();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة منتج جديد - متجري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-color: #FF6B35; --secondary-color: #004E89; --success-color: #06A77D; --danger-color: #D62828; --dark: #212529; --light: #F8F9FA; --border-color: #E9ECEF; }
+        body { font-family: 'Cairo', sans-serif; background: #F8F9FA; color: var(--dark); }
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--dark); color: white; padding: 24px 0; position: fixed; height: 100vh; overflow-y: auto; }
+        .logo { font-family: 'Tajawal', sans-serif; font-size: 28px; font-weight: 800; color: var(--primary-color); text-align: center; margin-bottom: 32px; }
+        .nav-menu { list-style: none; }
+        .nav-item { padding: 14px 24px; cursor: pointer; transition: all 0.3s; border-right: 3px solid transparent; }
+        .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); border-right-color: var(--primary-color); }
+        .main-content { margin-right: 260px; flex: 1; padding: 32px; max-width: 1000px; }
+        .top-bar { background: white; padding: 20px 32px; border-radius: 12px; margin-bottom: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .page-title { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+        .card { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px; }
+        .form-section { margin-bottom: 32px; }
+        .section-title { font-size: 20px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--dark); }
+        .form-input, .form-textarea, .form-select { width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 8px; font-family: 'Cairo', sans-serif; transition: all 0.3s; }
+        .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .image-upload { border: 2px dashed var(--border-color); border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .image-upload:hover { border-color: var(--primary-color); background: rgba(255, 107, 53, 0.05); }
+        .upload-icon { font-size: 48px; margin-bottom: 12px; }
+        .image-preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+        .preview-item { position: relative; padding-top: 100%; border-radius: 8px; overflow: hidden; border: 2px solid var(--border-color); }
+        .preview-item img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .remove-btn { position: absolute; top: 8px; left: 8px; background: var(--danger-color); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+        
+        .discount-section { background: #FFF5F5; border: 2px solid var(--danger-color); border-radius: 12px; padding: 24px; }
+        .switch { position: relative; display: inline-block; width: 60px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 30px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--success-color); }
+        input:checked + .slider:before { transform: translateX(30px); }
+        
+        .tag-input-container { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; }
+        .tag { background: var(--primary-color); color: white; padding: 6px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px; }
+        .tag-remove { cursor: pointer; font-weight: 800; }
+        
+        .btn { padding: 14px 32px; border: none; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; transition: all 0.3s; font-size: 16px; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #E55A2A; transform: translateY(-2px); }
+        .btn-secondary { background: white; color: var(--dark); border: 2px solid var(--border-color); }
+        .bottom-actions { display: flex; gap: 16px; justify-content: flex-end; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">السوق</div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="location.href='05_dashboard_home.html'"><span>📊</span> <span class="nav-text">لوحة التحكم</span></li>
+                <li class="nav-item active"><span>📦</span> <span class="nav-text">المنتجات</span></li>
+                <li class="nav-item"><span>🏷️</span> <span class="nav-text">الخصومات</span></li>
+                <li class="nav-item"><span>📈</span> <span class="nav-text">التقارير</span></li>
+                <li class="nav-item"><span>⚙️</span> <span class="nav-text">الإعدادات</span></li>
+                <li class="nav-item"><span>💳</span> <span class="nav-text">الاشتراك</span></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">➕ إضافة منتج جديد</h1>
+                <p style="color: #666;">املأ المعلومات أدناه لإضافة منتج جديد إلى متجرك</p>
+            </div>
+
+            <div class="card">
+                <form id="productForm">
+                    <div class="form-section">
+                        <h3 class="section-title">📸 صور المنتج</h3>
+                        <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                            <div class="upload-icon">📷</div>
+                            <h4>اضغط لتحميل الصور</h4>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">يمكنك تحميل حتى 10 صور (JPG, PNG)</p>
+                            <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+                        </div>
+                        <div class="image-preview-grid" id="imagePreview"></div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">📝 معلومات المنتج</h3>
+                        <div class="form-group">
+                            <label class="form-label">اسم المنتج (عربي) *</label>
+                            <input type="text" class="form-input" placeholder="مثال: وجبة عشاء فاخرة لشخصين" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">اسم المنتج (إنجليزي)</label>
+                            <input type="text" class="form-input" placeholder="Example: Gourmet Dinner for Two">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الوصف (عربي) *</label>
+                            <textarea class="form-textarea" placeholder="اكتب وصفاً تفصيلياً للمنتج..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الوصف (إنجليزي)</label>
+                            <textarea class="form-textarea" placeholder="Write a detailed description..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">💰 التسعير والمخزون</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">السعر (د.أ) *</label>
+                                <input type="number" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">الكمية المتوفرة *</label>
+                                <input type="number" class="form-input" placeholder="0" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="discount-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3 class="section-title" style="margin: 0; border: none; padding: 0;">🏷️ إضافة خصم</h3>
+                                <label class="switch">
+                                    <input type="checkbox" id="discountToggle" onchange="toggleDiscount()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div id="discountFields" style="display: none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">نوع الخصم</label>
+                                        <select class="form-select" id="discountType">
+                                            <option value="percentage">نسبة مئوية (%)</option>
+                                            <option value="fixed">مبلغ ثابت (د.أ)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">قيمة الخصم</label>
+                                        <input type="number" class="form-input" placeholder="0" min="0" id="discountValue">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin: 0;">
+                                    <label class="form-label">السعر النهائي بعد الخصم</label>
+                                    <div style="background: white; padding: 16px; border-radius: 8px; font-size: 24px; font-weight: 800; color: var(--success-color);">
+                                        <span id="finalPrice">0.00</span> د.أ
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">🏷️ التصنيف والوسوم</h3>
+                        <div class="form-group">
+                            <label class="form-label">التصنيف *</label>
+                            <select class="form-select" required>
+                                <option value="">اختر التصنيف...</option>
+                                <option>وجبات رئيسية</option>
+                                <option>مقبلات</option>
+                                <option>حلويات</option>
+                                <option>مشروبات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الوسوم المخصصة (حتى 3 وسوم)</label>
+                            <div class="tag-input-container" id="tagContainer">
+                                <input type="text" id="tagInput" placeholder="اضغط Enter لإضافة وسم..." style="border: none; flex: 1; outline: none;" onkeypress="addTag(event)">
+                            </div>
+                            <p style="color: #666; font-size: 12px; margin-top: 8px;">مثال: إيطالي، رومانسي، عرض خاص</p>
+                        </div>
+                    </div>
+
+                    <div class="bottom-actions">
+                        <button type="button" class="btn btn-secondary" onclick="location.href='06_products_management.html'">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">✓ حفظ ونشر المنتج</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const tags = [];
+        const maxTags = 3;
+
+        function toggleDiscount() {
+            const fields = document.getElementById('discountFields');
+            const isChecked = document.getElementById('discountToggle').checked;
+            fields.style.display = isChecked ? 'block' : 'none';
+        }
+
+        function addTag(e) {
+            if (e.key === 'Enter' && tags.length < maxTags) {
+                e.preventDefault();
+                const input = e.target;
+                const value = input.value.trim();
+                if (value) {
+                    tags.push(value);
+                    renderTags();
+                    input.value = '';
+                }
+            }
+        }
+
+        function removeTag(index) {
+            tags.splice(index, 1);
+            renderTags();
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagContainer');
+            const input = document.getElementById('tagInput');
+            const tagHTML = tags.map((tag, i) => `
+                <span class="tag">${tag}<span class="tag-remove" onclick="removeTag(${i})">×</span></span>
+            `).join('');
+            
+            container.innerHTML = tagHTML + container.innerHTML.substring(container.innerHTML.indexOf('<input'));
+            input.disabled = tags.length >= maxTags;
+            input.placeholder = tags.length >= maxTags ? 'الحد الأقصى 3 وسوم' : 'اضغط Enter لإضافة وسم...';
+        }
+
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('تم حفظ المنتج بنجاح! ✓');
+            location.href = '06_products_management.html';
+        });
+
+        // Image preview
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            Array.from(e.target.files).slice(0, 10).forEach((file, i) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.innerHTML += `
+                        <div class="preview-item">
+                            <img src="${e.target.result}">
+                            <button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+    </script>
+</body>
+</html>
